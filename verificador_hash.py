@@ -28,50 +28,19 @@ import os
 def calcular_hash(ruta_archivo):
     """
     Calcula el hash SHA-256 de un archivo.
-
-    SHA-256 produce un "fingerprint" (huella digital) de 64 caracteres
-    hexadecimales (256 bits). Cualquier cambio en el archivo, por mínimo
-    que sea, produce un hash completamente diferente.
-
-    Args:
-        ruta_archivo (str): Ruta al archivo.
-
-    Returns:
-        str: Hash SHA-256 en formato hexadecimal (64 caracteres).
-
-    Proceso:
-        1. Crear un objeto hashlib.sha256().
-        2. Leer el archivo en bloques de 4096 bytes.
-        3. Actualizar el hash con cada bloque.
-        4. Retornar el hexdigest.
     """
-    # TODO: Crear el objeto SHA-256
-    # Pista: sha256 = hashlib.sha256()
-    sha256 = None  # Reemplaza esto
+    sha256 = hashlib.sha256()
 
-    # TODO: Abrir el archivo en modo binario ("rb") y leer en bloques.
-    #       Para cada bloque, actualizar el hash con sha256.update(bloque).
-    #
-    # Pista:
-    #   with open(ruta_archivo, "rb") as f:
-    #       for bloque in iter(lambda: f.read(4096), b""):
-    #           sha256.update(bloque)
-    pass  # Reemplaza esto
+    with open(ruta_archivo, "rb") as f:
+        for bloque in iter(lambda: f.read(4096), b""):
+            sha256.update(bloque)
 
-    # TODO: Retornar sha256.hexdigest()
-    return None  # Reemplaza esto
+    return sha256.hexdigest()
 
 
 def comparar_hashes(hash1, hash2):
     """
     Compara dos hashes y determina si los archivos son idénticos.
-
-    Args:
-        hash1 (str): Hash del primer archivo.
-        hash2 (str): Hash del segundo archivo.
-
-    Returns:
-        bool: True si los hashes son iguales, False en caso contrario.
     """
     return hash1 == hash2
 
@@ -116,13 +85,11 @@ def main():
     archivo1 = sys.argv[1]
     archivo2 = sys.argv[2]
 
-    # Verificar que los archivos existen
     for archivo in [archivo1, archivo2]:
         if not os.path.exists(archivo):
             print(f"❌ Error: No se encontró el archivo '{archivo}'")
             sys.exit(1)
 
-    # Calcular hashes
     hash1 = calcular_hash(archivo1)
     hash2 = calcular_hash(archivo2)
 
@@ -131,7 +98,6 @@ def main():
         print("   Completa los TODO en la función calcular_hash().")
         sys.exit(1)
 
-    # Comparar y mostrar
     iguales = comparar_hashes(hash1, hash2)
     mostrar_resultado(archivo1, archivo2, hash1, hash2, iguales)
 
